@@ -180,4 +180,43 @@ git status    # root.key ne doit PAS apparaître
 
 ## 5. Notes personnelles
 
-*(à compléter : difficultés rencontrées, ce que j'ai appris)*
+### Réponses aux questions
+
+**1. Pourquoi la signature d'un certificat auto-signé ne prouve-t-elle rien sur l'identité ?**
+
+Parce que le certificat est signé avec **sa propre clé**. N'importe qui peut générer une clé et
+créer un certificat auto-signé au nom de « Banque de France » : la signature sera mathématiquement
+valide. Elle prouve seulement que le certificat n'a pas été modifié et que son auteur possède la
+clé privée, **pas** qui il est. La confiance dans une racine vient d'un choix explicite : on
+l'installe dans un magasin de confiance (navigateur, OS, `-CAfile`).
+
+**2. Que se passerait-il si on oubliait `CA:TRUE` sur la racine ?**
+
+La racine n'aurait pas le droit d'être une AC. Elle pourrait techniquement signer l'intermédiaire,
+mais **toute vérification de la chaîne échouerait**. Test réalisé avec une racine en `CA:FALSE` :
+
+```
+error 79 at 1 depth lookup: invalid CA certificate
+```
+
+**3. Pourquoi marquer `keyUsage` comme `critical` ?**
+
+`critical` n'a rien à voir avec la clé privée. C'est une consigne aux logiciels de vérification :
+*si tu ne comprends pas cette extension, rejette le certificat*. On l'utilise sur les extensions qui
+**restreignent** les droits (`keyUsage`, `basicConstraints`), pour qu'un logiciel ne puisse pas les
+ignorer et autoriser un usage interdit.
+
+**4. Pourquoi `root.crt` peut-il être publié sur GitHub, mais pas `root.key` ?**
+
+`root.crt` ne contient que des informations **publiques** : l'identité de l'AC, sa clé publique et
+les extensions. Il est fait pour être distribué : c'est ce que tout le monde installe pour vérifier
+les signatures. `root.key` est la clé **privée de l'AC** : celui qui la possède peut émettre des
+certificats au nom de la racine, auxquels tout le monde ferait confiance. Une fuite compromettrait
+toute l'IGC.
+
+### Difficultés rencontrées
+
+- `genpkey` a échoué avec `You must type in 4 to 1024 characters` : la phrase de passe ne s'affiche
+  pas pendant la saisie, j'avais validé sans rien taper. Il faut la taper à l'aveugle (deux fois).
+- Ne pas mettre la phrase de passe dans le script (`-pass pass:...`) : elle apparaîtrait dans
+  l'historique Bash et dans `ps aux`.
