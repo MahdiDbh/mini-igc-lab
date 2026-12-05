@@ -1,0 +1,4 @@
+# Les scripts Bash doivent toujours avoir des fins de ligne Unix (LF)
+*.sh   text eol=lf
+*.cnf  text eol=lf
+*.md   text eol=lf

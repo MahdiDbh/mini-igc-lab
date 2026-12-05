@@ -1,0 +1,42 @@
+# ============================================================
+#  Sécurité : AUCUNE clé privée ni aucun secret dans le dépôt
+# ============================================================
+
+# Clés privées (AC racine, AC intermédiaire, Sara, OCSP)
+*.key
+*.pem.key
+**/private/
+
+# Conteneurs qui embarquent une clé privée
+*.p12
+*.pfx
+
+# Fichiers de mots de passe éventuels
+*.pass
+*.passwd
+passphrase*
+
+# Secrets (webhook Discord, etc.)
+.env
+.env.*
+!.env.example
+
+# ============================================================
+#  Fichiers techniques générés par `openssl ca`
+# ============================================================
+# Sauvegardes automatiques créées à chaque émission / révocation
+*.old
+# Requêtes de signature : intermédiaires, régénérables
+*.csr
+
+# ============================================================
+#  Divers
+# ============================================================
+*.swp
+*~
+.DS_Store
+.vscode/
+.idea/
+
+# Sauvegardes locales de tests (ex. root-ca.bak/)
+*.bak/
