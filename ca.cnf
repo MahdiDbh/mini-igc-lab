@@ -1,0 +1,87 @@
+# =====================================================================
+#  ca.cnf : configuration de l'AC intermédiaire (AC émettrice)
+#
+#  Utilisé par :
+#    - `openssl ca  -config ca.cnf ...`   (émission, révocation, CRL)
+#    - `openssl x509 -extfile ca.cnf ...`  (la racine signe l'intermédiaire)
+#
+#  Tous les chemins sont RELATIFS : lancer les commandes depuis la
+#  racine du dépôt.
+# =====================================================================
+
+# ---------------------------------------------------------------------
+#  Section lue par `openssl ca` : quelle AC utiliser par défaut
+# ---------------------------------------------------------------------
+[ ca ]
+default_ca = CA_default
+
+[ CA_default ]
+dir               = intermediate-ca
+
+# --- Base de données de l'AC ---
+database          = $dir/index.txt        # registre de tous les certificats émis (V/R/E)
+serial            = $dir/serial           # prochain numéro de série à attribuer
+crlnumber         = $dir/crlnumber        # numéro de la prochaine CRL
+new_certs_dir     = $dir/newcerts         # copie de chaque certificat émis (<serial>.pem)
+unique_subject    = no                    # autorise à ré-émettre un certificat pour le même nom
+
+# --- Identité de l'AC ---
+certificate       = $dir/intermediate.crt
+private_key       = $dir/private/intermediate.key
+
+# --- CRL ---
+crl               = $dir/intermediate.crl
+default_crl_days  = 30                    # Next Update = date de publication + 30 jours
+
+# --- Émission ---
+default_md        = sha256
+default_days      = 375                   # certificats finaux : ~1 an
+preserve          = no                    # ordre du DN imposé par la politique, pas par la CSR
+copy_extensions   = none                  # on IGNORE les extensions demandées dans la CSR :
+                                          # c'est l'AC qui décide des droits, pas le demandeur
+policy            = policy_loose
+
+# ---------------------------------------------------------------------
+#  Politique de nommage : quels champs du DN sont exigés
+#    match    = doit être identique à celui de l'AC
+#    supplied = doit être présent
+#    optional = facultatif
+# ---------------------------------------------------------------------
+[ policy_loose ]
+countryName             = optional
+stateOrProvinceName     = optional
+localityName            = optional
+organizationName        = match
+organizationalUnitName  = optional
+commonName              = supplied
+emailAddress            = optional
+
+# ---------------------------------------------------------------------
+#  Valeurs par défaut pour `openssl req` (création des CSR)
+# ---------------------------------------------------------------------
+[ req ]
+default_bits        = 4096
+default_md          = sha256
+distinguished_name  = req_distinguished_name
+string_mask         = utf8only
+prompt              = no
+
+[ req_distinguished_name ]
+countryName         = FR
+organizationName    = Mini IGC Lab
+commonName          = Mini IGC Lab
+
+# =====================================================================
+#  EXTENSIONS : ce que chaque type de certificat a le droit de faire
+# =====================================================================
+
+# ---------------------------------------------------------------------
+#  AC intermédiaire (appliquée par la RACINE lors de la signature)
+# ---------------------------------------------------------------------
+[ v3_intermediate_ca ]
+# C'est une AC, mais pathlen:0 => elle ne peut signer QUE des certificats
+# finaux, jamais une autre AC en dessous d'elle.
+basicConstraints        = critical, CA:TRUE, pathlen:0
+keyUsage                = critical, digitalSignature, keyCertSign, cRLSign
+subjectKeyIdentifier    = hash
+authorityKeyIdentifier  = keyid:always
