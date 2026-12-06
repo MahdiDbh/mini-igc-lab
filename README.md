@@ -11,10 +11,10 @@ Le projet est construit étape par étape. Chaque étape est documentée dans [`
 - [x] Étape 0 : mise en place du dépôt ([guide](guide/00-mise-en-place.md))
 - [x] Étape 1 : AC racine ([guide](guide/01-ac-racine.md))
 - [x] Étape 2 : AC intermédiaire et `ca.cnf` ([guide](guide/02-ac-intermediaire.md))
-- [ ] Étape 3 : émission des certificats (Sara, OCSP) ([guide](guide/03-emission-certificats.md))
+- [x] Étape 3 : émission des certificats (Sara, OCSP) ([guide](guide/03-emission-certificats.md))
 - [x] Étape 4 : signature d'un document (CMS) ([guide](guide/04-signature-document.md))
 - [x] Étape 5 : vérification de la signature ([guide](guide/05-verification-signature.md))
-- [ ] Étape 6 : révocation et CRL
+- [x] Étape 6 : révocation et CRL ([guide](guide/06-revocation-crl.md))
 - [ ] Étape 7 : répondeur OCSP
 - [ ] Étape 8 : supervision (alertes Discord)
 
