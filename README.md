@@ -15,7 +15,7 @@ Le projet est construit étape par étape. Chaque étape est documentée dans [`
 - [x] Étape 4 : signature d'un document (CMS) ([guide](guide/04-signature-document.md))
 - [x] Étape 5 : vérification de la signature ([guide](guide/05-verification-signature.md))
 - [x] Étape 6 : révocation et CRL ([guide](guide/06-revocation-crl.md))
-- [ ] Étape 7 : répondeur OCSP
+- [x] Étape 7 : répondeur OCSP ([guide](guide/07-ocsp.md))
 - [ ] Étape 8 : supervision (alertes Discord)
 
 ## Objectif
@@ -98,8 +98,9 @@ mini-igc-lab/
 ./scripts/03-issue-cert.sh          # émet le certificat de Sara et celui de l'OCSP
 ./scripts/04-sign-document.sh       # Sara signe le contrat
 ./scripts/05-verify-document.sh     # vérifie la signature
+./scripts/07-ocsp-demo.sh           # OCSP avant la révocation : good
 ./scripts/06-revoke.sh              # révoque Sara et publie la CRL
-./scripts/07-ocsp-demo.sh           # interroge le répondeur OCSP
+./scripts/07-ocsp-demo.sh           # OCSP après la révocation : revoked
 ```
 
 ## Démonstration
@@ -138,7 +139,7 @@ Avant la révocation :
 certs/sara.crt: good
 ```
 
-Après la révocation (raison : `keyCompromise`) et le redémarrage du répondeur :
+Après la révocation (raison : `keyCompromise`) :
 
 ```
 certs/sara.crt: revoked
@@ -179,7 +180,7 @@ En dessous d'un seuil configurable, il envoie une alerte sur Discord. L'URL du w
 
 - **Pourquoi deux niveaux d'AC** : la racine ne signe que l'intermédiaire. Elle peut donc rester hors ligne, ce qui protège le sommet de la confiance. Si l'intermédiaire est compromise, on la révoque sans reconstruire toute l'IGC.
 - **CRL ou OCSP** : la CRL est une liste complète, publiée périodiquement, avec une date limite de validité. L'OCSP répond pour un seul certificat, quasiment en temps réel. Les deux ont leur point de défaillance : une CRL qui n'est pas republiée à temps, ou un répondeur OCSP indisponible.
-- **Un état OCSP périmé est un vrai risque** : le répondeur de test d'OpenSSL charge `index.txt` au démarrage et ne le relit pas. Juste après la révocation, il répondait encore `good`. En production, un répondeur désynchronisé de la base de l'AC peut faire accepter un certificat révoqué. C'est un point à surveiller dans le MCO d'une IGC.
+- **Un état OCSP périmé est un vrai risque** : le répondeur de test d'OpenSSL garde `index.txt` en mémoire et ne le recharge qu'après avoir traité une requête. Juste après la révocation, sa première réponse était encore `good`, et la suivante `revoked` (observé avec OpenSSL 3.6). En production, un répondeur désynchronisé de la base de l'AC peut faire accepter un certificat révoqué. C'est un point à surveiller dans le MCO d'une IGC.
 - **Les extensions comptent** : `basicConstraints`, `keyUsage` et `extendedKeyUsage` limitent ce que chaque certificat a le droit de faire. Les adresses de la CRL et de l'OCSP sont inscrites directement dans le certificat.
 
 ## Limites et passage en production
