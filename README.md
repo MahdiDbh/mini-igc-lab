@@ -8,6 +8,8 @@ Un petit laboratoire d'**IGC** (Infrastructure de Gestion de Clés, ou PKI) cons
 
 Le projet est construit étape par étape. Chaque étape est documentée dans [`guide/`](guide/).
 
+**Pour tout comprendre en une seule page : [explication complète et workflow](guide/README.md).**
+
 - [x] Étape 0 : mise en place du dépôt ([guide](guide/00-mise-en-place.md))
 - [x] Étape 1 : AC racine ([guide](guide/01-ac-racine.md))
 - [x] Étape 2 : AC intermédiaire et `ca.cnf` ([guide](guide/02-ac-intermediaire.md))
@@ -91,6 +93,8 @@ mini-igc-lab/
 - Lancer tous les scripts **depuis la racine du dépôt** (les chemins de `ca.cnf` sont relatifs)
 
 ## Démarrage rapide
+
+> Le dépôt contient déjà une IGC générée, sans ses clés privées. Pour créer la tienne, commence par [retirer les fichiers générés](guide/README.md#8-refaire-le-lab-depuis-zéro).
 
 ```bash
 ./scripts/01-init-root.sh           # crée l'AC racine
