@@ -16,7 +16,7 @@ Le projet est construit étape par étape. Chaque étape est documentée dans [`
 - [x] Étape 5 : vérification de la signature ([guide](guide/05-verification-signature.md))
 - [x] Étape 6 : révocation et CRL ([guide](guide/06-revocation-crl.md))
 - [x] Étape 7 : répondeur OCSP ([guide](guide/07-ocsp.md))
-- [ ] Étape 8 : supervision (alertes Discord)
+- [x] Étape 8 : supervision (alertes Discord) ([guide](guide/08-supervision.md))
 
 ## Objectif
 
@@ -169,10 +169,10 @@ error 23 at 0 depth lookup: certificate revoked
 
 `scripts/check-expiry.sh` vérifie :
 
-- la date d'expiration de chaque certificat de l'IGC ;
+- la date d'expiration de chaque certificat non révoqué de l'IGC ;
 - la date **Next Update** de la CRL.
 
-En dessous d'un seuil configurable, il envoie une alerte sur Discord. L'URL du webhook est lue dans une variable d'environnement et n'est jamais versionnée.
+En dessous d'un seuil configurable (30 jours pour les certificats, 7 pour la CRL), il envoie une alerte sur Discord. L'URL du webhook est lue dans une variable d'environnement et n'est jamais versionnée.
 
 *(captures à ajouter)*
 
