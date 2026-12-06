@@ -85,3 +85,33 @@ basicConstraints        = critical, CA:TRUE, pathlen:0
 keyUsage                = critical, digitalSignature, keyCertSign, cRLSign
 subjectKeyIdentifier    = hash
 authorityKeyIdentifier  = keyid:always
+
+# ---------------------------------------------------------------------
+#  Utilisateur : signature de documents (certificat de Sara)
+# ---------------------------------------------------------------------
+[ usr_sign ]
+# Certificat FINAL : ne peut signer aucun autre certificat
+basicConstraints        = critical, CA:FALSE
+# digitalSignature : signer ; nonRepudiation : le signataire ne peut pas nier
+keyUsage                = critical, digitalSignature, nonRepudiation
+# Usage applicatif : signature S/MIME / CMS (c'est ce que vérifie `openssl cms`)
+extendedKeyUsage        = emailProtection
+subjectKeyIdentifier    = hash
+authorityKeyIdentifier  = keyid:always
+# Où trouver le statut de révocation (inscrit DANS le certificat)
+crlDistributionPoints   = URI:http://127.0.0.1:8080/intermediate.crl
+authorityInfoAccess     = OCSP;URI:http://127.0.0.1:2560
+
+# ---------------------------------------------------------------------
+#  Répondeur OCSP : signe les réponses "good / revoked"
+# ---------------------------------------------------------------------
+[ ocsp ]
+basicConstraints        = critical, CA:FALSE
+keyUsage                = critical, digitalSignature
+# Seul usage autorisé : signer des réponses OCSP
+extendedKeyUsage        = critical, OCSPSigning
+# id-pkix-ocsp-nocheck : on ne vérifie pas la révocation du certificat
+# OCSP lui-même (sinon boucle : qui vérifie le vérificateur ?)
+noCheck                 = ignored
+subjectKeyIdentifier    = hash
+authorityKeyIdentifier  = keyid:always
