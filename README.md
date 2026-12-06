@@ -13,7 +13,7 @@ Le projet est construit étape par étape. Chaque étape est documentée dans [`
 - [x] Étape 2 : AC intermédiaire et `ca.cnf` ([guide](guide/02-ac-intermediaire.md))
 - [ ] Étape 3 : émission des certificats (Sara, OCSP) ([guide](guide/03-emission-certificats.md))
 - [x] Étape 4 : signature d'un document (CMS) ([guide](guide/04-signature-document.md))
-- [ ] Étape 5 : vérification de la signature
+- [x] Étape 5 : vérification de la signature ([guide](guide/05-verification-signature.md))
 - [ ] Étape 6 : révocation et CRL
 - [ ] Étape 7 : répondeur OCSP
 - [ ] Étape 8 : supervision (alertes Discord)
