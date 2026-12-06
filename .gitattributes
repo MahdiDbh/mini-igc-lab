@@ -2,3 +2,7 @@
 *.sh   text eol=lf
 *.cnf  text eol=lf
 *.md   text eol=lf
+
+# Documents signés : Git ne doit modifier AUCUN octet, sinon la signature devient invalide
+docs/*  -text
+*.p7s   binary
